@@ -1,0 +1,630 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>The International 2026 | Полная энциклопедия Dota 2</title>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Font Awesome 6 -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background: #0a0c15;
+            color: #edf2fb;
+            line-height: 1.5;
+            overflow-x: hidden;
+        }
+        /* Анимированный фон */
+        .animated-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -2;
+            background: radial-gradient(circle at 30% 20%, #0f172a, #02040c);
+        }
+        .glow-sphere {
+            position: fixed;
+            width: 60vw;
+            height: 60vw;
+            background: radial-gradient(circle, rgba(255,70,85,0.2), transparent 70%);
+            border-radius: 50%;
+            top: -20vw;
+            right: -20vw;
+            z-index: -1;
+            animation: floatGlow 18s infinite alternate;
+        }
+        @keyframes floatGlow {
+            0% { transform: translate(0, 0) scale(1); opacity: 0.4; }
+            100% { transform: translate(-5%, 5%) scale(1.2); opacity: 0.7; }
+        }
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 2rem 2rem 3rem;
+            position: relative;
+            z-index: 2;
+        }
+        /* TI Header */
+        .ti-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.7rem;
+            background: rgba(255,70,85,0.2);
+            backdrop-filter: blur(10px);
+            border-radius: 100px;
+            padding: 0.4rem 1.4rem;
+            font-size: 0.8rem;
+            font-weight: 700;
+            border: 1px solid rgba(255,70,85,0.5);
+            margin-bottom: 1.2rem;
+        }
+        h1 {
+            font-size: 4.8rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, #FFFFFF, #FFB347, #ff4655);
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+            letter-spacing: -0.02em;
+            margin-bottom: 1rem;
+        }
+        .ti-card {
+            background: rgba(15, 23, 42, 0.6);
+            backdrop-filter: blur(16px);
+            border-radius: 2rem;
+            padding: 1.5rem 2rem;
+            border: 1px solid rgba(255,255,255,0.1);
+            margin-bottom: 2rem;
+        }
+        .info-grid {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 1.5rem;
+            margin: 1rem 0;
+        }
+        .info-item {
+            background: rgba(0,0,0,0.45);
+            padding: 0.8rem 1.5rem;
+            border-radius: 1.5rem;
+            min-width: 140px;
+            text-align: center;
+        }
+        .info-item i { font-size: 1.8rem; color: #ff4655; }
+        .info-label { font-size: 0.7rem; text-transform: uppercase; opacity: 0.7; }
+        .info-value { font-size: 1.3rem; font-weight: 800; }
+        .status-upcoming { background: #ff4655; padding: 0.2rem 0.9rem; border-radius: 30px; font-size: 0.7rem; font-weight: bold; }
+        .countdown {
+            text-align: center;
+            font-size: 1rem;
+            background: rgba(0,0,0,0.5);
+            width: fit-content;
+            margin: 1rem auto 0;
+            padding: 0.5rem 1.2rem;
+            border-radius: 60px;
+        }
+        .countdown span { background: #ff4655; padding: 0.2rem 0.6rem; border-radius: 20px; font-weight: 800; margin: 0 2px; }
+
+        /* TABS */
+        .tabs-container { margin: 2rem 0 1rem; }
+        .tabs-header {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            border-bottom: 1px solid rgba(255,255,255,0.2);
+            padding-bottom: 0.5rem;
+        }
+        .tab-btn {
+            background: transparent;
+            border: none;
+            padding: 0.7rem 1.5rem;
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: #ccc;
+            cursor: pointer;
+            border-radius: 40px;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            transition: 0.2s;
+        }
+        .tab-btn.active { background: #ff4655; color: white; box-shadow: 0 4px 12px rgba(255,70,85,0.4); }
+        .tab-content {
+            background: rgba(10, 15, 30, 0.5);
+            backdrop-filter: blur(8px);
+            border-radius: 1.5rem;
+            padding: 1.8rem;
+            margin-top: 1rem;
+            border: 1px solid rgba(255,255,255,0.05);
+        }
+        .tab-pane { display: none; animation: fadeIn 0.3s ease; }
+        .tab-pane.active-pane { display: block; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+
+        /* Стили для контента вкладок */
+        .champs-table { width: 100%; border-collapse: collapse; font-size: 0.85rem; }
+        .champs-table th, .champs-table td { padding: 0.7rem 0.5rem; border-bottom: 1px solid rgba(255,255,255,0.1); text-align: left; }
+        .prize-bar { background: #2a3a50; border-radius: 20px; height: 1.2rem; width: 100%; overflow: hidden; margin: 0.2rem 0; }
+        .prize-fill { background: linear-gradient(90deg, #ffb347, #ff4655); width: 0%; height: 100%; border-radius: 20px; }
+        .stats-flex { display: flex; flex-wrap: wrap; gap: 1rem; }
+        .stat-card { background: rgba(0,0,0,0.4); padding: 1rem; border-radius: 1rem; flex: 1; min-width: 160px; }
+        .hero-meta-list { display: flex; flex-wrap: wrap; gap: 0.8rem; margin-top: 1rem; }
+        .meta-hero-item { background: #1e2a3a; padding: 0.3rem 1rem; border-radius: 40px; font-size: 0.8rem; }
+
+        /* Контрпики */
+        .counter-selector { margin-bottom: 1.5rem; display: flex; flex-wrap: wrap; align-items: center; gap: 1rem; }
+        .counter-selector select { background: #1e2a3a; border: 1px solid #ff4655; color: white; padding: 0.5rem 1rem; border-radius: 40px; font-weight: bold; }
+        .counter-grid { display: flex; flex-wrap: wrap; gap: 2rem; }
+        .counter-card { flex: 1; background: rgba(0,0,0,0.4); border-radius: 1.5rem; padding: 1rem; min-width: 200px; }
+        .counter-card h4 { margin-bottom: 0.8rem; color: #ffb347; }
+        .counter-item { display: flex; justify-content: space-between; border-bottom: 1px solid rgba(255,255,255,0.1); padding: 0.3rem 0; }
+        .badge-good { color: #7cfc00; font-weight: bold; }
+        .badge-bad { color: #ff6b6b; font-weight: bold; }
+
+        /* Финалы и легендарные матчи */
+        .finals-grid, .legends-grid {
+            display: flex;
+            flex-direction: column;
+            gap: 1.2rem;
+            max-height: 550px;
+            overflow-y: auto;
+            padding-right: 0.5rem;
+        }
+        .final-card, .legend-card {
+            background: rgba(20, 28, 45, 0.7);
+            border-radius: 1.2rem;
+            padding: 1rem;
+            border-left: 4px solid #ff4655;
+            transition: 0.2s;
+        }
+        .final-card:hover, .legend-card:hover { transform: translateX(5px); background: #2a3855; }
+        .final-header, .legend-header { display: flex; justify-content: space-between; flex-wrap: wrap; font-weight: 700; font-size: 1rem; }
+        .final-teams, .legend-teams { font-size: 0.95rem; margin: 0.5rem 0; display: flex; justify-content: space-between; align-items: center; gap: 1rem; flex-wrap: wrap; }
+        .team { background: #0f172a; padding: 0.2rem 0.6rem; border-radius: 30px; }
+        .score { font-family: monospace; font-size: 1.2rem; font-weight: 800; color: #ffb347; }
+        .mvp { font-size: 0.8rem; opacity: 0.9; margin-top: 0.3rem; }
+        .hero-tags { display: flex; flex-wrap: wrap; gap: 0.3rem; margin-top: 0.5rem; }
+        .hero-tag { background: #ff465550; border-radius: 20px; padding: 0.1rem 0.5rem; font-size: 0.7rem; }
+
+        /* Герои */
+        .heroes-header {
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 1rem;
+            margin-top: 3rem;
+            margin-bottom: 1.5rem;
+            align-items: center;
+        }
+        h2 { font-size: 1.8rem; font-weight: 700; background: linear-gradient(120deg, #fff, #96a9cf); background-clip: text; -webkit-background-clip: text; color: transparent; }
+        .filter-bar { display: flex; gap: 0.5rem; }
+        .filter-btn, .search-box button, .random-btn {
+            background: rgba(30,40,60,0.8);
+            border: none;
+            padding: 0.4rem 1rem;
+            border-radius: 40px;
+            color: white;
+            font-weight: 500;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+        .filter-btn.active { background: #ff4655; }
+        .search-box { display: flex; background: rgba(255,255,255,0.1); border-radius: 40px; overflow: hidden; }
+        .search-box input { background: transparent; border: none; padding: 0.4rem 1rem; color: white; outline: none; width: 180px; }
+        .hero-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+        .hero-card {
+            background: rgba(20, 28, 45, 0.7);
+            backdrop-filter: blur(8px);
+            border-radius: 1.5rem;
+            padding: 0.8rem 0.3rem;
+            text-align: center;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+        .hero-card:hover { transform: translateY(-5px); background: #2a3855; }
+        .hero-img { width: 80px; height: 80px; object-fit: contain; margin: 0 auto; }
+        .hero-name { font-weight: 600; font-size: 0.8rem; }
+        .hero-attr { font-size: 0.7rem; opacity: 0.8; }
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            background: rgba(0,0,0,0.8);
+            backdrop-filter: blur(12px);
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+        }
+        .modal-content { background: #0f1422; border-radius: 1.5rem; padding: 1.5rem; text-align: center; width: 280px; }
+        footer { text-align: center; margin-top: 3rem; opacity: 0.6; font-size: 0.8rem; }
+        @media (max-width: 700px) {
+            h1 { font-size: 2.4rem; }
+            .hero-grid { grid-template-columns: repeat(auto-fill, minmax(110px, 1fr)); }
+            .tab-btn { padding: 0.4rem 0.8rem; font-size: 0.75rem; }
+        }
+    </style>
+</head>
+<body>
+<div class="animated-bg"></div>
+<div class="glow-sphere"></div>
+<div class="container">
+    <div class="ti-badge"><i class="fas fa-crown"></i> THE BATTLE FOR THE AEGIS</div>
+    <h1>THE INTERNATIONAL 2026</h1>
+    <div class="ti-card">
+        <div class="info-grid">
+            <div class="info-item"><i class="fas fa-calendar"></i><div class="info-label">DATES</div><div class="info-value">13 – 23 Aug 2026</div></div>
+            <div class="info-item"><i class="fas fa-map-pin"></i><div class="info-label">LOCATION</div><div class="info-value">Шанхай, Китай</div></div>
+            <div class="info-item"><i class="fas fa-dollar-sign"></i><div class="info-label">PRIZE POOL</div><div class="info-value">$1,600,000</div></div>
+            <div class="info-item"><i class="fas fa-hourglass-half"></i><div class="info-label">STATUS</div><div class="info-value"><span class="status-upcoming">UPCOMING</span></div></div>
+        </div>
+        <div class="countdown" id="countdownTimer"><i class="fas fa-stopwatch"></i> Loading...</div>
+    </div>
+
+    <!-- ВКЛАДКИ (7 штук, включая контрпики, финалы, легендарные матчи) -->
+    <div class="tabs-container">
+        <div class="tabs-header">
+            <button class="tab-btn" data-tab="about"><i class="fas fa-info-circle"></i> О турнире</button>
+            <button class="tab-btn" data-tab="champions"><i class="fas fa-trophy"></i> Чемпионы TI</button>
+            <button class="tab-btn" data-tab="records"><i class="fas fa-chart-line"></i> Рекорды</button>
+            <button class="tab-btn" data-tab="prizes"><i class="fas fa-coins"></i> Призовые</button>
+            <button class="tab-btn" data-tab="meta"><i class="fas fa-dice-d6"></i> Мета-герои</button>
+            <button class="tab-btn" data-tab="counters"><i class="fas fa-shield-alt"></i> Контрпики</button>
+            <button class="tab-btn" data-tab="finals"><i class="fas fa-skull"></i> Финалы TI</button>
+            <button class="tab-btn" data-tab="legends"><i class="fas fa-fire"></i> Легендарные матчи</button>
+        </div>
+        <div class="tab-content">
+            <!-- О турнире -->
+            <div class="tab-pane" id="about-tab">
+                <h3><i class="fas fa-globe"></i> The International 2026</h3>
+                <p style="margin:1rem 0">16 лучших команд мира сразятся за чемпионский титул и призовой фонд $1.6 млн. Турнир пройдёт в Шанхае, Китай, на стадионе «Mercedes-Benz Arena». Формат: групповая стадия → плей-офф double elimination. Прямые эфиры на всех платформах, ожидается более 2 млн зрителей онлайн.</p>
+                <div class="stats-flex">
+                    <div class="stat-card"><i class="fas fa-users"></i> <strong>16 команд</strong><br>6 регионов</div>
+                    <div class="stat-card"><i class="fas fa-clock"></i> <strong>11 дней</strong><br>напряжённых боёв</div>
+                    <div class="stat-card"><i class="fas fa-gamepad"></i> <strong>Patch 7.42</strong><br>актуальная мета</div>
+                </div>
+            </div>
+            <!-- Чемпионы TI (таблица) -->
+            <div class="tab-pane" id="champions-tab">
+                <table class="champs-table">
+                    <thead><tr><th>Год</th><th>Чемпион</th><th>Призовые (млн $)</th><th>Финалист</th></tr></thead>
+                    <tbody>
+                        <tr><td>2011</td><td>Natus Vincere</td><td>1.0</td><td>EHOME</td></tr>
+                        <tr><td>2012</td><td>Invictus Gaming</td><td>1.0</td><td>Natus Vincere</td></tr>
+                        <tr><td>2013</td><td>Alliance</td><td>1.4</td><td>Natus Vincere</td></tr>
+                        <tr><td>2014</td><td>Newbee</td><td>5.0</td><td>Vici Gaming</td></tr>
+                        <tr><td>2015</td><td>Evil Geniuses</td><td>6.6</td><td>CDEC Gaming</td></tr>
+                        <tr><td>2016</td><td>Wings Gaming</td><td>9.1</td><td>Digital Chaos</td></tr>
+                        <tr><td>2017</td><td>Team Liquid</td><td>10.8</td><td>Newbee</td></tr>
+                        <tr><td>2018</td><td>OG</td><td>11.2</td><td>PSG.LGD</td></tr>
+                        <tr><td>2019</td><td>OG</td><td>15.6</td><td>Team Liquid</td></tr>
+                        <tr><td>2021</td><td>Team Spirit</td><td>18.2</td><td>PSG.LGD</td></tr>
+                        <tr><td>2022</td><td>Tundra Esports</td><td>8.5</td><td>Team Secret</td></tr>
+                        <tr><td>2023</td><td>Team Spirit</td><td>1.5</td><td>Gaimin Gladiators</td></tr>
+                        <tr><td>2024</td><td>Team Falcons</td><td>1.2</td><td>BetBoom Team</td></tr>
+                    </tbody>
+                </table>
+            </div>
+            <!-- Рекорды -->
+            <div class="tab-pane" id="records-tab">
+                <div class="stats-flex" style="flex-direction:column">
+                    <div class="stat-card"><strong>🏆 Больше всех побед:</strong> OG и Team Spirit (по 2 титула)</div>
+                    <div class="stat-card"><strong>💰 Самый крупный призовой фонд:</strong> TI10 – $40 млн (2021)</div>
+                    <div class="stat-card"><strong>⏱️ Самый длинный финал:</strong> TI3 – 5 игр, Alliance vs NaVi (более 5 часов)</div>
+                    <div class="stat-card"><strong>💀 Наибольшее количество убийств в одном матче:</strong> 118 (TI6, Wings vs DC)</div>
+                    <div class="stat-card"><strong>🔄 Самое неожиданное выступление:</strong> Wings Gaming (TI6) – доминирование с уникальными пиками</div>
+                </div>
+            </div>
+            <!-- Призовые по годам -->
+            <div class="tab-pane" id="prizes-tab">
+                <div><strong>Динамика призового фонда TI (млн $)</strong></div>
+                <div>2011: 1.6 млн <div class="prize-bar"><div class="prize-fill" style="width:5%"></div></div></div>
+                <div>2012: 1.6 млн <div class="prize-bar"><div class="prize-fill" style="width:5%"></div></div></div>
+                <div>2013: 2.8 млн <div class="prize-bar"><div class="prize-fill" style="width:7%"></div></div></div>
+                <div>2014: 10.9 млн <div class="prize-bar"><div class="prize-fill" style="width:27%"></div></div></div>
+                <div>2015: 18.4 млн <div class="prize-bar"><div class="prize-fill" style="width:46%"></div></div></div>
+                <div>2016: 20.7 млн <div class="prize-bar"><div class="prize-fill" style="width:52%"></div></div></div>
+                <div>2017: 24.7 млн <div class="prize-bar"><div class="prize-fill" style="width:62%"></div></div></div>
+                <div>2018: 25.5 млн <div class="prize-bar"><div class="prize-fill" style="width:64%"></div></div></div>
+                <div>2019: 34.3 млн <div class="prize-bar"><div class="prize-fill" style="width:86%"></div></div></div>
+                <div>2021: 40.0 млн <div class="prize-bar"><div class="prize-fill" style="width:100%"></div></div></div>
+                <div>2022: 18.9 млн <div class="prize-bar"><div class="prize-fill" style="width:47%"></div></div></div>
+                <div>2023: 3.0 млн <div class="prize-bar"><div class="prize-fill" style="width:8%"></div></div></div>
+                <div>2024: 2.6 млн <div class="prize-bar"><div class="prize-fill" style="width:6.5%"></div></div></div>
+                <div>2026: 1.6 млн <div class="prize-bar"><div class="prize-fill" style="width:4%; background:#ffb347;"></div></div></div>
+            </div>
+            <!-- Мета-герои -->
+            <div class="tab-pane" id="meta-tab">
+                <h4>Топ-10 самых выбираемых/баниных героев на The International 2024-2025</h4>
+                <div class="hero-meta-list">
+                    <span class="meta-hero-item">Pudge (98% pick/ban)</span>
+                    <span class="meta-hero-item">Invoker (92%)</span>
+                    <span class="meta-hero-item">Pangolier (89%)</span>
+                    <span class="meta-hero-item">Primal Beast (85%)</span>
+                    <span class="meta-hero-item">Muerta (82%)</span>
+                    <span class="meta-hero-item">Kez (79%)</span>
+                    <span class="meta-hero-item">Ringmaster (77%)</span>
+                    <span class="meta-hero-item">Marci (74%)</span>
+                    <span class="meta-hero-item">Snapfire (70%)</span>
+                    <span class="meta-hero-item">Void Spirit (68%)</span>
+                </div>
+            </div>
+            <!-- Контрпики -->
+            <div class="tab-pane active-pane" id="counters-tab">
+                <h3><i class="fas fa-crosshairs"></i> Анализ контрпиков (Win Rate Advantage)</h3>
+                <div class="counter-selector">
+                    <span>Выберите героя: </span>
+                    <select id="heroCounterSelect">
+                        <option value="Pudge">Pudge</option><option value="Invoker">Invoker</option><option value="Phantom Assassin">Phantom Assassin</option>
+                        <option value="Anti-Mage">Anti-Mage</option><option value="Storm Spirit">Storm Spirit</option><option value="Mars">Mars</option>
+                    </select>
+                </div>
+                <div class="counter-grid" id="counterDisplay"></div>
+                <p style="margin-top:1rem; font-size:0.75rem;">* Данные основаны на статистике высокого MMR (последние 12 месяцев). Процент показывает изменение шанса на победу.</p>
+            </div>
+            <!-- Финалы TI (расширенные) -->
+            <div class="tab-pane" id="finals-tab">
+                <h3><i class="fas fa-history"></i> Все финалы The International: участники, счёт, MVP, ключевые герои</h3>
+                <div class="finals-grid" id="finalsGrid"></div>
+            </div>
+            <!-- Легендарные матчи TI (не только финалы) -->
+            <div class="tab-pane" id="legends-tab">
+                <h3><i class="fas fa-dragon"></i> Легендарные матчи, которые вошли в историю</h3>
+                <div class="legends-grid" id="legendsGrid"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- СЕКЦИЯ ВСЕХ ГЕРОЕВ (124) -->
+    <div class="heroes-header">
+        <h2><i class="fas fa-helmet-battle"></i> ПОЛНАЯ БАЗА ГЕРОЕВ DOTA 2 (124)</h2>
+        <div class="filter-bar">
+            <button class="filter-btn active" data-attr="all">Все</button>
+            <button class="filter-btn" data-attr="str">Сила</button>
+            <button class="filter-btn" data-attr="agi">Ловкость</button>
+            <button class="filter-btn" data-attr="int">Интеллект</button>
+        </div>
+        <div class="search-box">
+            <input type="text" id="heroSearch" placeholder="Найти героя...">
+            <button id="searchBtn"><i class="fas fa-search"></i></button>
+        </div>
+        <div class="hero-stats" id="heroStats">⚔️ 124 героя</div>
+    </div>
+    <div class="random-section" style="display: flex; justify-content: center; margin: 0 0 1rem 0;">
+        <button class="random-btn" id="randomHeroBtn"><i class="fas fa-dice-d20"></i> СЛУЧАЙНЫЙ ГЕРОЙ</button>
+    </div>
+    <div class="hero-grid" id="heroGrid"></div>
+    <footer><i class="fas fa-skull"></i> The International 2026 — всё для фанатов Dota 2</footer>
+</div>
+
+<!-- Модальное окно -->
+<div id="heroModal" class="modal"><div class="modal-content"><img id="modalImg" src="" style="width:120px;"><h3 id="modalName"></h3><p id="modalAttr"></p><button class="close-modal" style="background:#ff4655; border:none; padding:0.4rem 1rem; border-radius:30px; margin-top:0.8rem;">Закрыть</button></div></div>
+
+<script>
+    // -------------------- ВСЕ ГЕРОИ (124) --------------------
+    const heroes = [
+        { name: "Anti-Mage", attr: "agi", imgKey: "antimage" },{ name: "Axe", attr: "str", imgKey: "axe" },{ name: "Bane", attr: "int", imgKey: "bane" },
+        { name: "Bloodseeker", attr: "agi", imgKey: "bloodseeker" },{ name: "Crystal Maiden", attr: "int", imgKey: "crystal_maiden" },{ name: "Drow Ranger", attr: "agi", imgKey: "drow_ranger" },
+        { name: "Earthshaker", attr: "str", imgKey: "earthshaker" },{ name: "Juggernaut", attr: "agi", imgKey: "juggernaut" },{ name: "Mirana", attr: "agi", imgKey: "mirana" },
+        { name: "Morphling", attr: "agi", imgKey: "morphling" },{ name: "Shadow Fiend", attr: "agi", imgKey: "nevermore" },{ name: "Phantom Lancer", attr: "agi", imgKey: "phantom_lancer" },
+        { name: "Puck", attr: "int", imgKey: "puck" },{ name: "Pudge", attr: "str", imgKey: "pudge" },{ name: "Razor", attr: "agi", imgKey: "razor" },
+        { name: "Sand King", attr: "str", imgKey: "sand_king" },{ name: "Storm Spirit", attr: "int", imgKey: "storm_spirit" },{ name: "Sven", attr: "str", imgKey: "sven" },
+        { name: "Tiny", attr: "str", imgKey: "tiny" },{ name: "Vengeful Spirit", attr: "agi", imgKey: "vengefulspirit" },{ name: "Windranger", attr: "int", imgKey: "windrunner" },
+        { name: "Zeus", attr: "int", imgKey: "zuus" },{ name: "Kunkka", attr: "str", imgKey: "kunkka" },{ name: "Lina", attr: "int", imgKey: "lina" },
+        { name: "Lion", attr: "int", imgKey: "lion" },{ name: "Shadow Shaman", attr: "int", imgKey: "shadow_shaman" },{ name: "Slardar", attr: "str", imgKey: "slardar" },
+        { name: "Tidehunter", attr: "str", imgKey: "tidehunter" },{ name: "Witch Doctor", attr: "int", imgKey: "witch_doctor" },{ name: "Lich", attr: "int", imgKey: "lich" },
+        { name: "Riki", attr: "agi", imgKey: "riki" },{ name: "Enigma", attr: "int", imgKey: "enigma" },{ name: "Tinker", attr: "int", imgKey: "tinker" },
+        { name: "Sniper", attr: "agi", imgKey: "sniper" },{ name: "Necrophos", attr: "int", imgKey: "necrolyte" },{ name: "Warlock", attr: "int", imgKey: "warlock" },
+        { name: "Beastmaster", attr: "str", imgKey: "beastmaster" },{ name: "Queen of Pain", attr: "int", imgKey: "queenofpain" },{ name: "Venomancer", attr: "agi", imgKey: "venomancer" },
+        { name: "Faceless Void", attr: "agi", imgKey: "faceless_void" },{ name: "Wraith King", attr: "str", imgKey: "skeleton_king" },{ name: "Death Prophet", attr: "int", imgKey: "death_prophet" },
+        { name: "Phantom Assassin", attr: "agi", imgKey: "phantom_assassin" },{ name: "Pugna", attr: "int", imgKey: "pugna" },{ name: "Templar Assassin", attr: "agi", imgKey: "templar_assassin" },
+        { name: "Viper", attr: "agi", imgKey: "viper" },{ name: "Luna", attr: "agi", imgKey: "luna" },{ name: "Dragon Knight", attr: "str", imgKey: "dragon_knight" },
+        { name: "Dazzle", attr: "int", imgKey: "dazzle" },{ name: "Clockwerk", attr: "str", imgKey: "rattletrap" },{ name: "Leshrac", attr: "int", imgKey: "leshrac" },
+        { name: "Nature's Prophet", attr: "int", imgKey: "furion" },{ name: "Lifestealer", attr: "str", imgKey: "life_stealer" },{ name: "Dark Seer", attr: "int", imgKey: "dark_seer" },
+        { name: "Clinkz", attr: "agi", imgKey: "clinkz" },{ name: "Omniknight", attr: "str", imgKey: "omniknight" },{ name: "Enchantress", attr: "int", imgKey: "enchantress" },
+        { name: "Huskar", attr: "str", imgKey: "huskar" },{ name: "Night Stalker", attr: "str", imgKey: "night_stalker" },{ name: "Broodmother", attr: "agi", imgKey: "broodmother" },
+        { name: "Bounty Hunter", attr: "agi", imgKey: "bounty_hunter" },{ name: "Weaver", attr: "agi", imgKey: "weaver" },{ name: "Jakiro", attr: "int", imgKey: "jakiro" },
+        { name: "Batrider", attr: "int", imgKey: "batrider" },{ name: "Chen", attr: "int", imgKey: "chen" },{ name: "Spectre", attr: "agi", imgKey: "spectre" },
+        { name: "Ancient Apparition", attr: "int", imgKey: "ancient_apparition" },{ name: "Doom", attr: "str", imgKey: "doom_bringer" },{ name: "Ursa", attr: "agi", imgKey: "ursa" },
+        { name: "Spirit Breaker", attr: "str", imgKey: "spirit_breaker" },{ name: "Gyrocopter", attr: "agi", imgKey: "gyrocopter" },{ name: "Alchemist", attr: "str", imgKey: "alchemist" },
+        { name: "Invoker", attr: "int", imgKey: "invoker" },{ name: "Silencer", attr: "int", imgKey: "silencer" },{ name: "Outworld Destroyer", attr: "int", imgKey: "obsidian_destroyer" },
+        { name: "Lycan", attr: "str", imgKey: "lycan" },{ name: "Brewmaster", attr: "str", imgKey: "brewmaster" },{ name: "Shadow Demon", attr: "int", imgKey: "shadow_demon" },
+        { name: "Lone Druid", attr: "agi", imgKey: "lone_druid" },{ name: "Chaos Knight", attr: "str", imgKey: "chaos_knight" },{ name: "Meepo", attr: "agi", imgKey: "meepo" },
+        { name: "Treant Protector", attr: "str", imgKey: "treant" },{ name: "Ogre Magi", attr: "int", imgKey: "ogre_magi" },{ name: "Undying", attr: "str", imgKey: "undying" },
+        { name: "Rubick", attr: "int", imgKey: "rubick" },{ name: "Disruptor", attr: "int", imgKey: "disruptor" },{ name: "Nyx Assassin", attr: "agi", imgKey: "nyx_assassin" },
+        { name: "Naga Siren", attr: "agi", imgKey: "naga_siren" },{ name: "Keeper of the Light", attr: "int", imgKey: "keeper_of_the_light" },{ name: "Io", attr: "str", imgKey: "wisp" },
+        { name: "Visage", attr: "int", imgKey: "visage" },{ name: "Slark", attr: "agi", imgKey: "slark" },{ name: "Medusa", attr: "agi", imgKey: "medusa" },
+        { name: "Troll Warlord", attr: "agi", imgKey: "troll_warlord" },{ name: "Centaur Warrunner", attr: "str", imgKey: "centaur" },{ name: "Magnus", attr: "str", imgKey: "magnataur" },
+        { name: "Timbersaw", attr: "str", imgKey: "shredder" },{ name: "Bristleback", attr: "str", imgKey: "bristleback" },{ name: "Tusk", attr: "str", imgKey: "tusk" },
+        { name: "Skywrath Mage", attr: "int", imgKey: "skywrath_mage" },{ name: "Abaddon", attr: "str", imgKey: "abaddon" },{ name: "Elder Titan", attr: "str", imgKey: "elder_titan" },
+        { name: "Legion Commander", attr: "str", imgKey: "legion_commander" },{ name: "Ember Spirit", attr: "agi", imgKey: "ember_spirit" },{ name: "Earth Spirit", attr: "str", imgKey: "earth_spirit" },
+        { name: "Underlord", attr: "str", imgKey: "abyssal_underlord" },{ name: "Terrorblade", attr: "agi", imgKey: "terrorblade" },{ name: "Phoenix", attr: "str", imgKey: "phoenix" },
+        { name: "Oracle", attr: "int", imgKey: "oracle" },{ name: "Techies", attr: "int", imgKey: "techies" },{ name: "Winter Wyvern", attr: "int", imgKey: "winter_wyvern" },
+        { name: "Arc Warden", attr: "agi", imgKey: "arc_warden" },{ name: "Monkey King", attr: "agi", imgKey: "monkey_king" },{ name: "Dark Willow", attr: "int", imgKey: "dark_willow" },
+        { name: "Pangolier", attr: "agi", imgKey: "pangolier" },{ name: "Grimstroke", attr: "int", imgKey: "grimstroke" },{ name: "Hoodwink", attr: "agi", imgKey: "hoodwink" },
+        { name: "Void Spirit", attr: "int", imgKey: "void_spirit" },{ name: "Snapfire", attr: "str", imgKey: "snapfire" },{ name: "Mars", attr: "str", imgKey: "mars" },
+        { name: "Dawnbreaker", attr: "str", imgKey: "dawnbreaker" },{ name: "Marci", attr: "str", imgKey: "marci" },{ name: "Primal Beast", attr: "str", imgKey: "primal_beast" },
+        { name: "Muerta", attr: "agi", imgKey: "muerta" },{ name: "Kez", attr: "agi", imgKey: "kez" },{ name: "Ringmaster", attr: "int", imgKey: "ringmaster" }
+    ];
+
+    // Данные для контрпиков
+    const counterData = {
+        "Pudge": { good: [["Anti-Mage", "+12%"], ["Phantom Assassin", "+9%"], ["Slark", "+7%"]], bad: [["Invoker", "-15%"], ["Oracle", "-11%"], ["Hoodwink", "-8%"]] },
+        "Invoker": { good: [["Pudge", "+15%"], ["Techies", "+10%"], ["Sniper", "+8%"]], bad: [["Storm Spirit", "-14%"], ["Anti-Mage", "-12%"],["Phantom Assassin","-9%"]] },
+        "Phantom Assassin": { good: [["Sniper", "+14%"], ["Crystal Maiden", "+10%"],["Zeus","+7%"]], bad: [["Axe","-18%"],["Legion Commander","-13%"],["Mars","-10%"]] },
+        "Anti-Mage": { good: [["Storm Spirit", "+16%"],["Invoker","+12%"],["Zeus","+11%"]], bad: [["Axe","-14%"],["Legion Commander","-12%"],["Phantom Assassin","-8%"]] },
+        "Storm Spirit": { good: [["Sniper","+12%"],["Tinker","+9%"],["Pudge","+6%"]], bad: [["Anti-Mage","-16%"],["Silencer","-11%"],["Invoker","-9%"]] },
+        "Mars": { good: [["Phantom Assassin","+10%"],["Sniper","+8%"],["Drow Ranger","+7%"]], bad: [["Necrophos","-12%"],["Lifestealer","-10%"],["Timbersaw","-9%"]] }
+    };
+
+    // Расширенные финалы TI
+    const finalsData = [
+        { year: 2011, winner: "Natus Vincere", loser: "EHOME", score: "3:1", mvp: "Dendi (Pudge)", heroes: ["Pudge", "Enigma", "Tinker"] },
+        { year: 2012, winner: "Invictus Gaming", loser: "Natus Vincere", score: "3:1", mvp: "Ferrari_430 (Invoker)", heroes: ["Invoker", "Dark Seer", "Morphling"] },
+        { year: 2013, winner: "Alliance", loser: "Natus Vincere", score: "3:2", mvp: "s4 (Magnus)", heroes: ["Magnus", "Io", "Alchemist"] },
+        { year: 2014, winner: "Newbee", loser: "Vici Gaming", score: "3:1", mvp: "xiao8 (Batrider)", heroes: ["Batrider", "Razor", "Tidehunter"] },
+        { year: 2015, winner: "Evil Geniuses", loser: "CDEC Gaming", score: "3:1", mvp: "SumaiL (Storm Spirit)", heroes: ["Storm Spirit", "Earthshaker", "Queen of Pain"] },
+        { year: 2016, winner: "Wings Gaming", loser: "Digital Chaos", score: "3:1", mvp: "Faith_bian (Dark Seer)", heroes: ["Dark Seer", "Mirana", "Faceless Void"] },
+        { year: 2017, winner: "Team Liquid", loser: "Newbee", score: "3:0", mvp: "Miracle- (Lone Druid)", heroes: ["Lone Druid", "Necrophos", "Kunkka"] },
+        { year: 2018, winner: "OG", loser: "PSG.LGD", score: "3:2", mvp: "Topson (Monkey King)", heroes: ["Monkey King", "Ember Spirit", "Pugna"] },
+        { year: 2019, winner: "OG", loser: "Team Liquid", score: "3:1", mvp: "ana (Ember Spirit)", heroes: ["Ember Spirit", "Io", "Gyrocopter"] },
+        { year: 2021, winner: "Team Spirit", loser: "PSG.LGD", score: "3:2", mvp: "Collapse (Magnus)", heroes: ["Magnus", "Tiny", "Beastmaster"] },
+        { year: 2022, winner: "Tundra Esports", loser: "Team Secret", score: "3:0", mvp: "Nine (Tiny)", heroes: ["Tiny", "Enigma", "Primal Beast"] },
+        { year: 2023, winner: "Team Spirit", loser: "Gaimin Gladiators", score: "3:1", mvp: "Yatoro (Morphling)", heroes: ["Morphling", "Lycan", "Sven"] },
+        { year: 2024, winner: "Team Falcons", loser: "BetBoom Team", score: "3:2", mvp: "Malr1ne (Invoker)", heroes: ["Invoker", "Marci", "Snapfire"] }
+    ];
+
+    // Легендарные матчи (не только финалы)
+    const legendsData = [
+        { name: "OG vs PSG.LGD (Upper Bracket Final, TI8 Game 3)", desc: "Комбэк OG с дефицитом в 20 тыс. золота, культовый момент с Ceb на Axe", teams: "OG 2-1 PSG.LGD", highlight: "Ceb buyback & call" },
+        { name: "Evil Geniuses vs EHOME (TI6 Lower Bracket)", desc: "Fear на Sven и уничтожение тронной комнаты за 15 секунд до поражения", teams: "EG 2-1 EHOME", highlight: "Base race miracle" },
+        { name: "Team Liquid vs Virtus.pro (TI7 Lower Bracket финал)", desc: "Liquid выносит VP 2:0 после проигрыша в верхней сетке", teams: "Liquid 2-0 VP", highlight: "Miracle- Invoker show" },
+        { name: "NaVi vs TongFu (TI3 Grand Final Game 5)", desc: "Знаменитый рацепт от Alliance, но ранее NaVi совершили камбэк на 40 минуте", teams: "NaVi 3:2 TongFu? (поправка: финал Alliance-NaVi)", highlight: "Dendi Pudge hooks" },
+        { name: "Team Spirit vs PSG.LGD (TI10 Grand Final Game 5)", desc: "Collapse Magnus + Yatoro Terrorblade переламывают серию", teams: "Spirit 3:2 LGD", highlight: "Collapse 3-man RP" },
+        { name: "Wings Gaming vs OG (TI6 Upper Bracket)", desc: "Невероятные пики Wings — Techies, Pudge, поддержка Invoker", teams: "Wings 2-1 OG", highlight: "Innovative draft" }
+    ];
+
+    // Общие функции
+    const imgUrl = (key) => `https://cdn.cloudflare.steamstatic.com/apps/dota2/images/dota_react/heroes/${key}.png`;
+    let currentAttr = "all", currentSearch = "";
+
+    function renderHeroes() {
+        let filtered = heroes.filter(h => (currentAttr === "all" || h.attr === currentAttr) && h.name.toLowerCase().includes(currentSearch.toLowerCase()));
+        document.getElementById("heroStats").innerHTML = `⚔️ ${filtered.length} / ${heroes.length} героев`;
+        const grid = document.getElementById("heroGrid");
+        if (!filtered.length) { grid.innerHTML = `<div class="no-results" style="grid-column:1/-1; text-align:center; padding:2rem;">😢 Нет героев</div>`; return; }
+        grid.innerHTML = filtered.map(hero => `
+            <div class="hero-card" data-name="${hero.name}" data-attr="${hero.attr}" data-img="${imgUrl(hero.imgKey)}">
+                <img class="hero-img" src="${imgUrl(hero.imgKey)}" onerror="this.src='https://via.placeholder.com/80'" loading="lazy">
+                <div class="hero-name">${hero.name}</div>
+                <div class="hero-attr">${hero.attr === 'str' ? '🛡️ Сила' : hero.attr === 'agi' ? '🏹 Ловкость' : '🔮 Интеллект'}</div>
+            </div>
+        `).join('');
+        attachHeroCardEvents();
+    }
+    function attachHeroCardEvents() {
+        document.querySelectorAll(".hero-card").forEach(card => {
+            card.addEventListener("click", () => {
+                document.getElementById("modalName").innerText = card.dataset.name;
+                let attr = card.dataset.attr;
+                document.getElementById("modalAttr").innerHTML = `Основной атрибут: ${attr === 'str' ? 'Strength' : attr === 'agi' ? 'Agility' : 'Intelligence'}`;
+                document.getElementById("modalImg").src = card.dataset.img;
+                document.getElementById("heroModal").style.display = "flex";
+            });
+        });
+    }
+
+    function updateCounters() {
+        const hero = document.getElementById("heroCounterSelect").value;
+        const data = counterData[hero] || { good: [], bad: [] };
+        document.getElementById("counterDisplay").innerHTML = `
+            <div class="counter-card"><h4><i class="fas fa-thumbs-up"></i> Сильные против (контрпики)</h4><div class="counter-list">${data.good.map(g => `<div class="counter-item"><span>${g[0]}</span><span class="badge-good">${g[1]}</span></div>`).join('') || "Нет данных"}</div></div>
+            <div class="counter-card"><h4><i class="fas fa-thumbs-down"></i> Слабые против (контрится)</h4><div class="counter-list">${data.bad.map(b => `<div class="counter-item"><span>${b[0]}</span><span class="badge-bad">${b[1]}</span></div>`).join('') || "Нет данных"}</div></div>
+        `;
+    }
+
+    function renderFinals() {
+        const container = document.getElementById("finalsGrid");
+        if (!container) return;
+        container.innerHTML = finalsData.map(f => `
+            <div class="final-card">
+                <div class="final-header"><span>TI${f.year}</span> <span class="score">${f.score}</span></div>
+                <div class="final-teams"><span class="team"><i class="fas fa-crown"></i> ${f.winner}</span> <span>VS</span> <span class="team"><i class="fas fa-shield-alt"></i> ${f.loser}</span></div>
+                <div class="mvp"><i class="fas fa-star"></i> MVP: ${f.mvp}</div>
+                <div class="hero-tags">${f.heroes.map(h => `<span class="hero-tag">${h}</span>`).join('')}</div>
+            </div>
+        `).join('');
+    }
+
+    function renderLegends() {
+        const container = document.getElementById("legendsGrid");
+        if (!container) return;
+        container.innerHTML = legendsData.map(l => `
+            <div class="legend-card">
+                <div class="legend-header"><strong>${l.name}</strong></div>
+                <div class="legend-teams"><span>${l.teams}</span></div>
+                <div class="mvp">${l.desc}</div>
+                <div class="hero-tag" style="margin-top:0.5rem;">🔥 ${l.highlight}</div>
+            </div>
+        `).join('');
+    }
+
+    // TABS
+    function initTabs() {
+        const btns = document.querySelectorAll('.tab-btn');
+        const panes = document.querySelectorAll('.tab-pane');
+        btns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                const tabId = btn.dataset.tab;
+                btns.forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+                panes.forEach(pane => pane.classList.remove('active-pane'));
+                document.getElementById(`${tabId}-tab`).classList.add('active-pane');
+                if (tabId === 'finals') renderFinals();
+                if (tabId === 'legends') renderLegends();
+                if (tabId === 'counters') updateCounters();
+            });
+        });
+    }
+
+    // Обратный отсчёт
+    function updateCountdown() {
+        const target = new Date(2026, 7, 13, 0, 0, 0);
+        const now = new Date();
+        const diff = target - now;
+        if (diff <= 0) { document.getElementById("countdownTimer").innerHTML = "🏆 TI2026 уже начался!"; return; }
+        const d = Math.floor(diff / 86400000);
+        const h = Math.floor((diff % 86400000) / 3600000);
+        const m = Math.floor((diff % 3600000) / 60000);
+        const s = Math.floor((diff % 60000) / 1000);
+        document.getElementById("countdownTimer").innerHTML = `<i class="fas fa-hourglass-half"></i> ${d}д <span>${h}</span>ч <span>${m}</span>м <span>${s}</span>с до The International 2026`;
+    }
+
+    // Фильтры и поиск
+    document.querySelectorAll('.filter-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+            currentAttr = btn.dataset.attr;
+            document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+            renderHeroes();
+        });
+    });
+    document.getElementById('searchBtn').addEventListener('click', () => { currentSearch = document.getElementById('heroSearch').value; renderHeroes(); });
+    document.getElementById('heroSearch').addEventListener('keyup', (e) => { if(e.key === 'Enter') { currentSearch = e.target.value; renderHeroes(); } });
+    document.getElementById('heroSearch').addEventListener('input', (e) => { currentSearch = e.target.value; renderHeroes(); });
+    document.getElementById('randomHeroBtn').addEventListener('click', () => {
+        const random = heroes[Math.floor(Math.random() * heroes.length)];
+        currentSearch = random.name;
+        currentAttr = "all";
+        document.getElementById('heroSearch').value = random.name;
+        document.querySelector('.filter-btn[data-attr="all"]').click();
+        renderHeroes();
+        setTimeout(() => {
+            const card = document.querySelector(`.hero-card[data-name="${random.name}"]`);
+            if(card) { card.scrollIntoView({ behavior: "smooth", block: "center" }); card.style.transform = "scale(1.05)"; setTimeout(() => card.style.transform = "", 800); }
+        }, 100);
+    });
+    document.querySelector('.close-modal')?.addEventListener('click', () => document.getElementById("heroModal").style.display = "none");
+    window.addEventListener('click', (e) => { if(e.target === document.getElementById("heroModal")) document.getElementById("heroModal").style.display = "none"; });
+    document.getElementById("heroCounterSelect")?.addEventListener("change", updateCounters);
+
+    initTabs();
+    renderHeroes();
+    renderFinals();
+    renderLegends();
+    updateCountdown();
+    setInterval(updateCountdown, 1000);
+    updateCounters();
+</script>
+</body>
+</html>
